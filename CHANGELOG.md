@@ -18,6 +18,33 @@ Use the following schema when setting up the Changelog for a new release. Remove
 ### Security
 -->
 
+## [0.30.0] - 2026-12-03
+
+This release contains two breaking changes. It updates Pekko and Pekko HTTP to 2.0, and it removes BouncyCastle from `apso-encryption`.
+
+Pekko is a provided dependency, so users of `apso-pekko` and `apso-pekko-http` must also be on Pekko 2.x and Pekko HTTP 2.x. `apso-encryption` now uses the JDK's built-in crypto provider. It no longer registers `BouncyCastleProvider` globally or brings BouncyCastle in transitively.
+
+### Changed
+
+- Update joda-time to 2.15.1 ([#1237](https://github.com/adzerk/apso/pull/1237)).
+- Update specs2 to version 5 ([#1240](https://github.com/adzerk/apso/pull/1240)).
+- Update typesafe:config to 1.4.10 ([#1248](https://github.com/adzerk/apso/pull/1248)).
+- Update sbt-release to 1.6.0 ([#1259](https://github.com/adzerk/apso/pull/1259)).
+- Update sbt-pgp to 2.4.0 ([#1262](https://github.com/adzerk/apso/pull/1262)).
+- Update google-cloud-storage to 2.79.0 ([#1263](https://github.com/adzerk/apso/pull/1263)).
+- Update mdoc, sbt-mdoc to 2.9.3 ([#1271](https://github.com/adzerk/apso/pull/1271)).
+- Update aws-crt to 0.50.2 ([#1273](https://github.com/adzerk/apso/pull/1273)).
+- Update unirest-java-core to 4.12.9 ([#1276](https://github.com/adzerk/apso/pull/1276)).
+- Update sbt to 2.1.2 ([#1277](https://github.com/adzerk/apso/pull/1277)).
+- Update s3, s3-transfer-manager to 2.59.14 ([#1278](https://github.com/adzerk/apso/pull/1278)).
+- Update pekko-actor, ... to 2.0.0 and pekko-http, pekko-http-core, ... to 2.0.1 (breaking) ([#1279](https://github.com/adzerk/apso/pull/1279)).
+
+### Removed
+
+- Remove BouncyCastle from `apso-encryption`, including `BouncyCastleInitializer` and `EncryptionUtils.provider` (breaking) ([#1251](https://github.com/adzerk/apso/pull/1251)).
+
+[0.30.0]: https://github.com/adzerk/apso/compare/v0.29.0...v0.30.0
+
 ## [0.29.0] - 2026-10-23
 
 This release drops Scala 2 support, adds preloading and conditional rewrites to nullary caches and makes `GCSBucket` uploads retry on failure, matching the S3 implementation.
