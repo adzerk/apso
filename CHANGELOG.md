@@ -18,6 +18,22 @@ Use the following schema when setting up the Changelog for a new release. Remove
 ### Security
 -->
 
+## [0.31.0] - 2026-12-10
+
+This release contains one breaking change: it updates sshj to 0.50.0, a security release with stricter defaults.
+
+This only affects `SftpFileDescriptor` in `apso-io`, which now connects using modern SSH algorithms only. Connections to up-to-date SFTP servers, such as a current OpenSSH, keep working. Connections to older servers that only support legacy algorithms now fail, and DSA private keys no longer work. The legacy algorithms are SHA-1 RSA signatures (`ssh-rsa`), DSA, SHA-1 key exchanges, CBC ciphers and HMAC-SHA1. `apso-io` has no option to turn them back on. If you depend on sshj directly, read the [sshj 0.50.0 upgrade notes](https://github.com/hierynomus/sshj/releases/tag/v0.50.0).
+
+### Changed
+
+- Update google-cloud-storage to 2.80.0 ([#1283](https://github.com/adzerk/apso/pull/1283)).
+- Update aws-crt to 0.50.3 ([#1287](https://github.com/adzerk/apso/pull/1287)).
+- Update sshj to 0.50.0 (breaking) ([#1288](https://github.com/adzerk/apso/pull/1288)).
+- Update unirest-java-core to 4.12.14 ([#1289](https://github.com/adzerk/apso/pull/1289)).
+- Update s3, s3-transfer-manager to 2.60.2 ([#1290](https://github.com/adzerk/apso/pull/1290)).
+
+[0.31.0]: https://github.com/adzerk/apso/compare/v0.30.0...v0.31.0
+
 ## [0.30.0] - 2026-12-03
 
 This release contains two breaking changes. It updates Pekko and Pekko HTTP to 2.0, and it removes BouncyCastle from `apso-encryption`.
