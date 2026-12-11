@@ -23,7 +23,7 @@ object Dependencies {
     val Squants        = "1.8.3"
     val SshJ           = "0.50.0"
     val TypesafeConfig = "1.4.10"
-    val UnirestJava    = "4.12.14"
+    val UnirestJava    = "4.12.15"
   }
 
   // scalafmt: { maxColumn = 200 }
