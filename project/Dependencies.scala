@@ -6,7 +6,7 @@ object Dependencies {
 
     val Pekko          = "2.0.0"
     val PekkoHttp      = "2.0.1"
-    val Aws            = "2.60.2"
+    val Aws            = "2.60.4"
     val AwsCrt         = "0.50.3"
     val Cats           = "2.13.0"
     val Circe          = "0.14.17"
