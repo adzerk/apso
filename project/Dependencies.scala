@@ -15,7 +15,7 @@ object Dependencies {
     val Gcp            = "2.80.0"
     val JodaTime       = "2.15.1"
     val ScalaCheck     = "1.20.0"
-    val ScalaLogging   = "3.9.6"
+    val ScalaLogging   = "4.0.0"
     val ScalaPool      = "0.5.0"
     val ScalaTest      = "3.2.19"
     val SimpleJmx      = "3.2"
