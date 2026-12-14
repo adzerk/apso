@@ -18,6 +18,21 @@ Use the following schema when setting up the Changelog for a new release. Remove
 ### Security
 -->
 
+## [0.32.0] - 2026-12-14
+
+In this release, Scala Logging has been updated to 4.0.0. Downstream consumers using Scala Logging 3.x must upgrade to 4.x when adopting Apso 0.32.0.
+
+### Changed
+
+- Update unirest-java-core to 4.12.15 ([#1292](https://github.com/adzerk/apso/pull/1292)).
+- Update s3, s3-transfer-manager to 2.60.4 ([#1293](https://github.com/adzerk/apso/pull/1293)).
+- Update google-cloud-storage to 2.81.0 ([#1294](https://github.com/adzerk/apso/pull/1294)).
+- Update unirest-java-core to 4.13.1 ([#1295](https://github.com/adzerk/apso/pull/1295)).
+- Update scala-logging to 4.0.0 ([#1296](https://github.com/adzerk/apso/pull/1296)).
+- Update joda-time to 2.15.2 ([#1297](https://github.com/adzerk/apso/pull/1297)).
+
+[0.32.0]: https://github.com/adzerk/apso/compare/v0.31.0...v0.32.0
+
 ## [0.31.0] - 2026-12-10
 
 This release contains one breaking change: it updates sshj to 0.50.0, a security release with stricter defaults.
