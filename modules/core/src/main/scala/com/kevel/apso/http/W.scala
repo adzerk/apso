@@ -16,7 +16,6 @@ object W {
     .config()
     .cookieSpec(CookieSpecs.STANDARD)
     .followRedirects(false)
-    .enableCookieManagement(false)
 
   implicit private class RichHttpRequest[T <: HttpRequest[T]](val req: HttpRequest[T]) {
     def headers(headers: Map[String, Seq[String]]) = {
