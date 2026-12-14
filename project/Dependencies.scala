@@ -13,9 +13,9 @@ object Dependencies {
     val CommonsCodec   = "1.23.0"
     val FastMd5        = "2.7.1"
     val Gcp            = "2.81.0"
-    val JodaTime       = "2.15.1"
+    val JodaTime       = "2.15.2"
     val ScalaCheck     = "1.20.0"
-    val ScalaLogging   = "3.9.6"
+    val ScalaLogging   = "4.0.0"
     val ScalaPool      = "0.5.0"
     val ScalaTest      = "3.2.19"
     val SimpleJmx      = "3.2"
@@ -23,7 +23,7 @@ object Dependencies {
     val Squants        = "1.8.3"
     val SshJ           = "0.50.0"
     val TypesafeConfig = "1.4.10"
-    val UnirestJava    = "4.12.15"
+    val UnirestJava    = "4.13.1"
   }
 
   // scalafmt: { maxColumn = 200 }
