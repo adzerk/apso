@@ -166,8 +166,7 @@ lazy val hashing = module(project, "hashing")
   .settings(libraryDependencies ++= Seq(FastMd5))
 
 lazy val io = module(project, "io")
-  .dependsOn(aws)
-  .dependsOn(gcp)
+  .dependsOn(core, aws % "optional->compile", gcp % "optional->compile")
   .settings(
     libraryDependencies ++= Seq(
       ScalaLogging,
