@@ -170,7 +170,6 @@ lazy val io = module(project, "io")
   .dependsOn(gcp)
   .settings(
     libraryDependencies ++= Seq(
-      GoogleCloudStorage,
       ScalaLogging,
       ScalaPool,
       SshJ,
