@@ -5,6 +5,9 @@ import java.net.URI
 
 import scala.io.Source
 
+import com.kevel.apso.aws.S3Bucket
+import com.kevel.apso.gcp.GCSBucket
+
 /** A representation of a file stored in an arbitrary location. A descriptor includes logic to copy files to and from a
   * local filesystem, as well as filesystem navigation logic.
   */
@@ -234,14 +237,29 @@ object FileDescriptor {
 
   def apply(uri: String, credentialsConfig: config.Credentials): FileDescriptor = {
     protocol(uri) match {
-      case ("file", path) => LocalFileDescriptor(path)
-      case ("s3", path)   => S3FileDescriptor(path, credentialsConfig.s3)
-      case ("sftp", path) => SftpFileDescriptor(path, credentialsConfig.sftp)
-      // For GCS we only support ADC credentials.
-      case ("gs", path) => GCSFileDescriptor(path)
-      case _            => throw new UnsupportedOperationException("Protocol not supported")
+      case ("file", path) =>
+        LocalFileDescriptor(path)
+      case ("s3", path) =>
+        requireBackend(classOf[S3Bucket], "s3", "apso-aws")
+        S3FileDescriptor(path, credentialsConfig.s3)
+      case ("sftp", path) =>
+        SftpFileDescriptor(path, credentialsConfig.sftp)
+      case ("gs", path) =>
+        requireBackend(classOf[GCSBucket], "gs", "apso-gcp")
+        // For GCS we only support ADC credentials.
+        GCSFileDescriptor(path)
+      case _ =>
+        throw new UnsupportedOperationException("Protocol not supported")
     }
   }
+
+  private def requireBackend(bucketClass: => Class[?], scheme: String, artifact: String): Unit =
+    try {
+      val _ = bucketClass
+    } catch {
+      case cause: NoClassDefFoundError =>
+        throw new UnsupportedOperationException(s"Add $artifact to use $scheme:// URIs", cause)
+    }
 
   /** Splits the protocol from the path for a given URI
     * @param uri
