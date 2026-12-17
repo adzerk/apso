@@ -700,6 +700,8 @@ To use it in an existing SBT project, add the following dependency to your `buil
 libraryDependencies += "com.kevel" %% "apso-io" % "0.32.0"
 ```
 
+Local files and SFTP work with `apso-io` alone. For S3, add `"com.kevel" %% "apso-aws" % "0.32.0"`. For Google Cloud Storage, add `"com.kevel" %% "apso-gcp" % "0.32.0"`.
+
 ### FileDescriptor
 
 Apso introduces the concept of a `FileDescriptor`: a representation of a file stored in an arbitrary location. A descriptor includes logic to copy files to and from a local filesystem, as well as filesystem navigation logic. The following implementations of `FileDescriptor` are available:
