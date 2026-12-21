@@ -12,7 +12,7 @@ object Dependencies {
     val Circe          = "0.14.17"
     val CommonsCodec   = "1.23.0"
     val FastMd5        = "2.7.1"
-    val Gcp            = "2.81.0"
+    val Gcp            = "2.82.0"
     val JodaTime       = "2.15.2"
     val ScalaCheck     = "1.20.0"
     val ScalaLogging   = "4.0.0"
