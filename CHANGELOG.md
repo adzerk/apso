@@ -18,6 +18,27 @@ Use the following schema when setting up the Changelog for a new release. Remove
 ### Security
 -->
 
+## [0.33.0] - 2026-12-21
+
+apso-io now declares apso-aws and apso-gcp as optional dependencies, so it no longer pulls in either cloud SDK transitively. When updating, add the dependency for each backend you use if your build doesn't already declare it:
+
+- For S3 (`S3FileDescriptor` or `s3://` URIs), add `"com.kevel" %% "apso-aws" % "0.33.0"`.
+- For Google Cloud Storage (`GCSFileDescriptor` or `gs://` URIs), add `"com.kevel" %% "apso-gcp" % "0.33.0"`.
+
+Local files and SFTP still work with `apso-io` alone.
+
+### Changed
+
+- Update sbt to 2.1.3 ([#1299](https://github.com/adzerk/apso/pull/1299)).
+- Update s3, s3-transfer-manager to 2.61.0 ([#1300](https://github.com/adzerk/apso/pull/1300)).
+- Make AWS and GCP dependencies optional in apso-io ([#1301](https://github.com/adzerk/apso/pull/1301)).
+- Update google-cloud-storage to 2.82.0 ([#1302](https://github.com/adzerk/apso/pull/1302)).
+- Update s3, s3-transfer-manager to 2.61.4 ([#1303](https://github.com/adzerk/apso/pull/1303)).
+- Update unirest-java-core to 4.13.3 ([#1304](https://github.com/adzerk/apso/pull/1304)).
+- Update sbt to 2.1.4 ([#1305](https://github.com/adzerk/apso/pull/1305)).
+
+[0.33.0]: https://github.com/adzerk/apso/compare/v0.32.0...v0.33.0
+
 ## [0.32.0] - 2026-12-14
 
 In this release, Scala Logging has been updated to 4.0.0. Downstream consumers using Scala Logging 3.x must upgrade to 4.x when adopting Apso 0.32.0.
