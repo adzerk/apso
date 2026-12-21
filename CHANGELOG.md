@@ -25,7 +25,7 @@ apso-io now declares apso-aws and apso-gcp as optional dependencies, so it no lo
 - For S3 (`S3FileDescriptor` or `s3://` URIs), add `"com.kevel" %% "apso-aws" % "0.33.0"`.
 - For Google Cloud Storage (`GCSFileDescriptor` or `gs://` URIs), add `"com.kevel" %% "apso-gcp" % "0.33.0"`.
 
-Local files and SFTP still work with `apso-io` alone.
+Local files and SFTP still work with apso-io alone.
 
 ### Changed
 
