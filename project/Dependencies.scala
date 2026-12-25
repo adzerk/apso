@@ -4,7 +4,7 @@ object Dependencies {
   object Versions {
     val Scala = "3.9.0"
 
-    val Pekko          = "2.0.0"
+    val Pekko          = "2.1.0"
     val PekkoHttp      = "2.0.1"
     val Aws            = "2.61.6"
     val AwsCrt         = "0.50.3"
